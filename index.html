@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Varun Dental World | Premium Dental Care – Srikalahasti</title>
+<meta name="description" content="Experience world-class dental care at Dr. Varun Dental World in Srikalahasti. Painless treatments, laser procedures, and compassionate care. Rated 5.0 ★">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --pearl: #F8F9FA;
+    --lavender: #C9C9E2;
+    --soft-purple: #B8B8FF;
+    --purple-deep: #7C7CCC;
+    --grey: #6B7280;
+    --dark: #2B2B2B;
+    --white: #FFFFFF;
+    --glass: rgba(201,201,226,0.18);
+    --glass-border: rgba(184,184,255,0.25);
+    --shadow-soft: 0 8px 40px rgba(124,124,204,0.12);
+    --shadow-hover: 0 20px 60px rgba(124,124,204,0.22);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--pearl);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--pearl); }
+  ::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 99px; }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(248,249,250,0.88);
+    backdrop-filter: blur(20px);
+    padding: 14px 60px;
+    box-shadow: 0 2px 30px rgba(124,124,204,0.1);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+    box-shadow: 0 4px 16px rgba(124,124,204,0.35);
+  }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; color: var(--dark);
+    line-height: 1.1;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 10px; font-weight: 500; color: var(--grey);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--grey);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--purple-deep);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    color: white !important;
+    padding: 10px 24px; border-radius: 50px;
+    font-size: 13px !important; font-weight: 600 !important;
+    box-shadow: 0 4px 20px rgba(124,124,204,0.35);
+    transition: var(--transition) !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,124,204,0.45) !important; }
+
+  .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--transition); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    z-index: 0;
+  }
+  .hero-bg img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.22;
+    mix-blend-mode: luminosity;
+  }
+  .hero-orbs {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35;
+    animation: floatOrb 8s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--soft-purple); top: -150px; right: 5%; animation-delay: 0s; }
+  .orb-2 { width: 350px; height: 350px; background: #a0a0ff; bottom: 10%; left: -100px; animation-delay: 3s; }
+  .orb-3 { width: 250px; height: 250px; background: var(--lavender); top: 40%; right: 25%; animation-delay: 5s; }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1300px; margin: 0 auto;
+    padding: 120px 60px 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+    width: 100%;
+  }
+  .hero-left { max-width: 600px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px; border-radius: 50px;
+    color: var(--lavender); font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge i { color: var(--soft-purple); font-size: 10px; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 300;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--soft-purple); }
+  .hero-title strong { font-weight: 600; display: block; }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.65);
+    max-width: 480px; line-height: 1.8;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    color: white; padding: 16px 34px; border-radius: 50px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(124,124,204,0.45);
+    transition: var(--transition);
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(124,124,204,0.55); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 16px 34px; border-radius: 50px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+  .hero-right {
+    display: flex; justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 36px;
+    width: 360px;
+  }
+  .hero-rating-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .hero-stars { color: #FFD700; font-size: 20px; letter-spacing: 2px; }
+  .hero-score { font-family: 'Cormorant Garamond', serif; font-size: 52px; color: white; font-weight: 600; }
+  .hero-reviews-count { color: rgba(255,255,255,0.5); font-size: 13px; }
+  .hero-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 20px 0; }
+  .mini-stat { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .mini-stat-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(184,184,255,0.2), rgba(124,124,204,0.2));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--soft-purple); font-size: 16px; flex-shrink: 0;
+  }
+  .mini-stat-text p { color: white; font-size: 14px; font-weight: 600; }
+  .mini-stat-text span { color: rgba(255,255,255,0.5); font-size: 12px; }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    z-index: 2;
+    animation: bounceDown 2s ease-in-out infinite;
+  }
+  .hero-scroll i { font-size: 16px; }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TRUST BAR ── */
+  #trust {
+    background: white;
+    border-top: 1px solid rgba(201,201,226,0.4);
+    border-bottom: 1px solid rgba(201,201,226,0.4);
+    padding: 32px 60px;
+  }
+  .trust-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 40px;
+    border-right: 1px solid rgba(201,201,226,0.5);
+  }
+  .trust-item:first-child { padding-left: 0; }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(184,184,255,0.15), rgba(201,201,226,0.2));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--purple-deep); font-size: 20px;
+  }
+  .trust-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; color: var(--dark);
+    line-height: 1;
+  }
+  .trust-label { font-size: 12px; color: var(--grey); font-weight: 500; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 60px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(184,184,255,0.15), rgba(201,201,226,0.2));
+    border: 1px solid var(--glass-border);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--purple-deep); margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 400; color: var(--dark);
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--purple-deep); }
+  .section-sub {
+    font-size: 16px; color: var(--grey); max-width: 520px; line-height: 1.8;
+  }
+  .section-header { margin-bottom: 60px; }
+  .container { max-width: 1300px; margin: 0 auto; width: 100%; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--pearl); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: white;
+    border: 1px solid rgba(201,201,226,0.4);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: var(--transition);
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(184,184,255,0.08), rgba(201,201,226,0.05));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: var(--lavender); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, rgba(184,184,255,0.2), rgba(201,201,226,0.25));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: var(--purple-deep);
+    margin-bottom: 22px;
+    transition: var(--transition);
+  }
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    color: white;
+    box-shadow: 0 8px 24px rgba(124,124,204,0.35);
+    transform: scale(1.05);
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .service-desc { font-size: 14px; color: var(--grey); line-height: 1.8; margin-bottom: 20px; }
+  .service-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(184,184,255,0.12); color: var(--purple-deep);
+    font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 50px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative; border-radius: 28px; overflow: hidden;
+  }
+  .about-image-wrap img {
+    width: 100%; height: 500px; object-fit: cover;
+    border-radius: 28px; transition: transform 0.6s ease;
+  }
+  .about-image-wrap:hover img { transform: scale(1.04); }
+  .about-badge-float {
+    position: absolute; bottom: 30px; left: 30px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px; padding: 18px 24px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--shadow-soft);
+  }
+  .about-badge-float i { font-size: 28px; color: var(--purple-deep); }
+  .about-badge-float strong { display: block; font-size: 16px; color: var(--dark); }
+  .about-badge-float span { font-size: 12px; color: var(--grey); }
+
+  .about-features { display: flex; flex-direction: column; gap: 18px; margin-top: 36px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 20px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(201,201,226,0.4);
+    transition: var(--transition);
+  }
+  .about-feature:hover { border-color: var(--lavender); box-shadow: var(--shadow-soft); }
+  .about-feature-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(184,184,255,0.2), rgba(201,201,226,0.2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--purple-deep); font-size: 16px;
+  }
+  .about-feature h4 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .about-feature p { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--pearl); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 12%; right: 12%;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--lavender), var(--soft-purple), var(--lavender));
+    z-index: 0;
+  }
+  .process-step {
+    background: white; border: 1px solid rgba(201,201,226,0.4);
+    border-radius: var(--radius); padding: 36px 28px;
+    text-align: center; position: relative; z-index: 1;
+    transition: var(--transition);
+  }
+  .process-step:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .step-num {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    border-radius: 50%; margin: 0 auto 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600; color: white;
+    box-shadow: 0 8px 24px rgba(124,124,204,0.35);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13.5px; color: var(--grey); line-height: 1.7; }
+
+  /* ── GALLERY ── */
+  #gallery { background: white; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 16px;
+  }
+  .gallery-item {
+    border-radius: var(--radius-sm); overflow: hidden;
+    position: relative; cursor: pointer;
+  }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(43,43,43,0.5), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--pearl); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: white; border: 1px solid rgba(201,201,226,0.4);
+    border-radius: var(--radius); padding: 32px 28px;
+    transition: var(--transition); position: relative;
+  }
+  .testi-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--lavender); }
+  .testi-quote {
+    font-size: 48px; line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--lavender); margin-bottom: -8px;
+  }
+  .testi-text {
+    font-size: 15px; color: var(--grey); line-height: 1.8;
+    margin-bottom: 24px; font-style: italic;
+  }
+  .testi-stars { color: #FFD700; font-size: 13px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-author {
+    display: flex; align-items: center; gap: 14px;
+    border-top: 1px solid rgba(201,201,226,0.4); padding-top: 20px;
+  }
+  .testi-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; color: var(--dark); }
+  .testi-role { font-size: 12px; color: var(--grey); }
+
+  /* ── PRICING ── */
+  #pricing { background: white; }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; align-items: start;
+  }
+  .pricing-card {
+    border: 1px solid rgba(201,201,226,0.4);
+    border-radius: var(--radius); padding: 40px 32px;
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .pricing-card.featured {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-color: rgba(184,184,255,0.3);
+    box-shadow: 0 20px 60px rgba(43,43,43,0.25);
+  }
+  .pricing-featured-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    color: white; font-size: 10px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 50px;
+  }
+  .pricing-tier {
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--purple-deep);
+    margin-bottom: 12px;
+  }
+  .pricing-card.featured .pricing-tier { color: var(--lavender); }
+  .pricing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; color: var(--dark); margin-bottom: 8px;
+  }
+  .pricing-card.featured .pricing-name { color: white; }
+  .pricing-desc { font-size: 13px; color: var(--grey); margin-bottom: 28px; }
+  .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.5); }
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 600; color: var(--dark);
+    margin-bottom: 6px; line-height: 1;
+  }
+  .pricing-card.featured .pricing-price { color: white; }
+  .pricing-note { font-size: 12px; color: var(--grey); margin-bottom: 32px; }
+  .pricing-card.featured .pricing-note { color: rgba(255,255,255,0.45); }
+  .pricing-list { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px; }
+  .pricing-list li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--dark);
+  }
+  .pricing-card.featured .pricing-list li { color: rgba(255,255,255,0.8); }
+  .pricing-list li i { color: var(--purple-deep); font-size: 13px; flex-shrink: 0; }
+  .pricing-card.featured .pricing-list li i { color: var(--soft-purple); }
+  .btn-pricing {
+    display: block; text-align: center; padding: 14px 28px;
+    border-radius: 50px; font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: var(--transition);
+    border: 2px solid var(--lavender); color: var(--dark); cursor: pointer;
+    width: 100%;
+  }
+  .btn-pricing:hover { border-color: var(--purple-deep); color: var(--purple-deep); transform: translateY(-2px); }
+  .btn-pricing.featured {
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    border: none; color: white;
+    box-shadow: 0 8px 24px rgba(124,124,204,0.4);
+  }
+  .btn-pricing.featured:hover { box-shadow: 0 12px 36px rgba(124,124,204,0.55); }
+
+  /* ── FAQ ── */
+  #faq { background: var(--pearl); }
+  .faq-layout {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 80px; align-items: start;
+  }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: white; border: 1px solid rgba(201,201,226,0.4);
+    border-radius: var(--radius-sm); overflow: hidden;
+    transition: var(--transition);
+  }
+  .faq-item:hover { border-color: var(--lavender); }
+  .faq-item.open { border-color: var(--lavender); box-shadow: var(--shadow-soft); }
+  .faq-q {
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; font-weight: 600; font-size: 15px; color: var(--dark);
+  }
+  .faq-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(184,184,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--purple-deep); font-size: 12px;
+    transition: var(--transition);
+  }
+  .faq-item.open .faq-icon { background: var(--purple-deep); color: white; transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    padding: 0 24px;
+    font-size: 14px; color: var(--grey); line-height: 1.8;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    text-align: center; padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  #cta .orb { opacity: 0.25; }
+  .cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300; color: white; line-height: 1.15; margin-bottom: 20px;
+  }
+  .cta-title em { font-style: italic; color: var(--soft-purple); }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 44px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-call {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    color: white; padding: 18px 40px; border-radius: 50px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(124,124,204,0.45);
+    transition: var(--transition);
+  }
+  .btn-cta-call:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(124,124,204,0.6); }
+  .btn-cta-dir {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 18px 40px; border-radius: 50px;
+    font-size: 16px; font-weight: 500; text-decoration: none;
+    backdrop-filter: blur(10px); transition: var(--transition);
+  }
+  .btn-cta-dir:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111122; color: rgba(255,255,255,0.7);
+    padding: 70px 60px 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 60px;
+  }
+  .footer-brand .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; color: white; font-weight: 600; margin-bottom: 14px;
+  }
+  .footer-brand p { font-size: 13.5px; line-height: 1.8; max-width: 280px; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 14px;
+    text-decoration: none; transition: var(--transition);
+  }
+  .social-btn:hover { border-color: var(--lavender); color: var(--lavender); transform: translateY(-2px); }
+  .footer-col h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    text-decoration: none; color: rgba(255,255,255,0.6);
+    font-size: 14px; transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--lavender); }
+  .footer-col address { font-style: normal; }
+  .footer-contact-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13.5px; color: rgba(255,255,255,0.6); margin-bottom: 12px;
+  }
+  .footer-contact-item i { color: var(--lavender); margin-top: 2px; flex-shrink: 0; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.35);
+  }
+  .footer-bottom a { color: var(--lavender); text-decoration: none; }
+
+  /* ── FLOATING CALL BTN ── */
+  .float-call {
+    position: fixed; bottom: 30px; right: 30px; z-index: 999;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--soft-purple), var(--purple-deep));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 22px;
+    box-shadow: 0 8px 30px rgba(124,124,204,0.5);
+    text-decoration: none;
+    transition: var(--transition);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .float-call:hover { transform: scale(1.12); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(124,124,204,0.5), 0 0 0 0 rgba(124,124,204,0.35); }
+    50% { box-shadow: 0 8px 30px rgba(124,124,204,0.5), 0 0 0 14px rgba(124,124,204,0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; }
+    nav.scrolled { padding: 12px 30px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(248,249,250,0.97); backdrop-filter: blur(20px); padding: 20px 30px; gap: 16px; border-bottom: 1px solid var(--glass-border); }
+    .nav-links.open { display: flex; }
+    .nav-hamburger { display: flex; }
+    section { padding: 70px 30px; }
+    .hero-content { grid-template-columns: 1fr; padding: 120px 30px 60px; gap: 40px; }
+    .hero-right { display: none; }
+    .trust-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .trust-item { border-right: none; border-bottom: 1px solid rgba(201,201,226,0.4); padding: 0 0 20px; }
+    .trust-item:nth-child(3), .trust-item:last-child { border-bottom: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    #trust { padding: 40px 30px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 40px; }
+    .trust-inner { grid-template-columns: 1fr; }
+    .trust-item { border: none; padding: 16px 0; border-bottom: 1px solid rgba(201,201,226,0.3) !important; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CALL -->
+<a href="tel:+919494412413" class="float-call" title="Call Us">
+  <i class="fas fa-phone"></i>
+</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-tooth"></i></div>
+    <div class="nav-logo-text">
+      <span>Dr. Varun Dental World</span>
+      <span>Srikalahasti</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="tel:+919494412413" class="nav-cta"><i class="fas fa-phone"></i> Book Now</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1800&auto=format&fit=crop" alt="Dental Clinic">
+  </div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"><i class="fas fa-star"></i> Rated 5.0 · 64 Reviews in Srikalahasti</div>
+      <h1 class="hero-title">
+        Your Smile,<br>
+        <em>Perfected</em><br>
+        <strong>With Gentle Care</strong>
+      </h1>
+      <p class="hero-sub">Advanced dental treatments delivered with compassion. From painless extractions to laser procedures — experience dentistry that truly cares.</p>
+      <div class="hero-btns">
+        <a href="tel:+919494412413" class="btn-primary"><i class="fas fa-phone-alt"></i> Book Appointment</a>
+        <a href="#services" class="btn-secondary"><i class="fas fa-arrow-down"></i> Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-rating-top">
+          <div>
+            <div class="hero-score">5.0</div>
+            <div class="hero-stars">★★★★★</div>
+            <div class="hero-reviews-count">64 Google Reviews</div>
+          </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/512px-Google_%22G%22_Logo.svg.png" width="38" alt="Google" style="opacity:0.7">
+        </div>
+        <div class="hero-divider"></div>
+        <div class="mini-stat">
+          <div class="mini-stat-icon"><i class="fas fa-user-md"></i></div>
+          <div class="mini-stat-text"><p>Expert Dental Care</p><span>BDS Qualified Doctor</span></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="mini-stat-text"><p>Painless Treatments</p><span>Modern Techniques</span></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-icon"><i class="fas fa-laser-pointer" style="font-size:14px"></i></div>
+          <div class="mini-stat-text"><p>Laser Technology</p><span>Latest Equipment</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <div class="trust-icon"><i class="fas fa-star"></i></div>
+      <div>
+        <div class="trust-num">5.0★</div>
+        <div class="trust-label">Google Rating · 64 Reviews</div>
+      </div>
+    </div>
+    <div class="trust-item reveal reveal-delay-1">
+      <div class="trust-icon"><i class="fas fa-users"></i></div>
+      <div>
+        <div class="trust-num">1000+</div>
+        <div class="trust-label">Happy Patients</div>
+      </div>
+    </div>
+    <div class="trust-item reveal reveal-delay-2">
+      <div class="trust-icon"><i class="fas fa-award"></i></div>
+      <div>
+        <div class="trust-num">8+</div>
+        <div class="trust-label">Years of Excellence</div>
+      </div>
+    </div>
+    <div class="trust-item reveal reveal-delay-3">
+      <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+      <div>
+        <div class="trust-num">100%</div>
+        <div class="trust-label">Painless Procedures</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><i class="fas fa-circle" style="font-size:6px"></i> Our Specialties</div>
+      <h2 class="section-title">World-Class <em>Dental</em><br>Treatments</h2>
+      <p class="section-sub">From routine check-ups to advanced laser procedures, every treatment is performed with precision and care.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-tooth"></i></div>
+        <div class="service-name">Painless Tooth Extraction</div>
+        <p class="service-desc">Our gentle extraction technique uses modern anaesthesia to ensure a completely pain-free experience, even for complex cases.</p>
+        <span class="service-tag"><i class="fas fa-check-circle"></i> Most Popular</span>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <div class="service-name">Laser Gum Treatment</div>
+        <p class="service-desc">Advanced laser technology for gum disease treatment — minimal bleeding, faster healing, and maximum precision.</p>
+        <span class="service-tag"><i class="fas fa-bolt"></i> Advanced Tech</span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fas fa-crown"></i></div>
+        <div class="service-name">Dental Crowns & Caps</div>
+        <p class="service-desc">Precisely fitted ceramic and zirconia crowns that restore your tooth's strength and natural appearance beautifully.</p>
+        <span class="service-tag"><i class="fas fa-star"></i> Premium</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-teeth"></i></div>
+        <div class="service-name">Root Canal Treatment</div>
+        <p class="service-desc">Single-visit RCT using rotary instruments — save your natural tooth without pain or prolonged treatment.</p>
+        <span class="service-tag"><i class="fas fa-shield-alt"></i> Tooth Saving</span>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fas fa-magic"></i></div>
+        <div class="service-name">Teeth Whitening</div>
+        <p class="service-desc">Professional-grade whitening treatment for a radiant, confident smile — results visible in a single visit.</p>
+        <span class="service-tag"><i class="fas fa-sparkles"></i> Cosmetic</span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fas fa-plug"></i></div>
+        <div class="service-name">Dental Implants</div>
+        <p class="service-desc">Permanent tooth replacement with titanium implants — feel, look, and function just like your natural teeth.</p>
+        <span class="service-tag"><i class="fas fa-infinity"></i> Permanent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&auto=format&fit=crop" alt="Dr. Varun Dental Clinic">
+        <div class="about-badge-float">
+          <i class="fas fa-medal"></i>
+          <div><strong>Dr. Varun</strong><span>Expert Dental Surgeon</span></div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="section-tag"><i class="fas fa-circle" style="font-size:6px"></i> About Us</div>
+        <h2 class="section-title">Why Srikalahasti<br>Trusts <em>Dr. Varun</em></h2>
+        <p class="section-sub" style="margin-bottom:0">At Dr. Varun Dental World, we believe every patient deserves to be treated like family. Our clinic combines cutting-edge technology with warm, personalised care to deliver dental treatments you'll actually look forward to.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-user-md"></i></div>
+            <div>
+              <h4>Experienced & Caring Doctor</h4>
+              <p>Dr. Varun brings years of expertise and genuine care — treating every patient with patience, empathy, and skill.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-microscope"></i></div>
+            <div>
+              <h4>Latest Technology & Equipment</h4>
+              <p>From digital X-rays to laser instruments, we invest in technology that makes your treatment safer and more comfortable.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <h4>Friendly, Family-Like Atmosphere</h4>
+              <p>Our staff goes beyond professional courtesy — patients consistently say they feel like family from the very first visit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <div class="section-tag" style="display:inline-flex"><i class="fas fa-circle" style="font-size:6px"></i> How It Works</div>
+      <h2 class="section-title">Your Journey to a <em>Perfect Smile</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Book Appointment</div>
+        <p class="step-desc">Call us or walk in. We accommodate same-day appointments for urgent dental needs.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-title">Consultation & Diagnosis</div>
+        <p class="step-desc">Dr. Varun conducts a thorough examination and explains your treatment options in simple terms.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-title">Personalised Treatment</div>
+        <p class="step-desc">We carry out your procedure with precision, using the best techniques available to ensure comfort.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-title">Aftercare & Follow-up</div>
+        <p class="step-desc">Post-treatment care instructions and follow-up calls ensure your recovery is smooth and complete.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header" style="text-align:center; margin-bottom:40px">
+      <div class="section-tag" style="display:inline-flex"><i class="fas fa-circle" style="font-size:6px"></i> Our Clinic</div>
+      <h2 class="section-title">A Space Designed<br>for Your <em>Comfort</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&auto=format&fit=crop" alt="Clinic Interior">
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=700&auto=format&fit=crop" alt="Dental Equipment">
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=700&auto=format&fit=crop" alt="Dental Treatment">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=700&auto=format&fit=crop" alt="Dental Tools">
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=700&auto=format&fit=crop" alt="Smiling Patient">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag"><i class="fas fa-circle" style="font-size:6px"></i> Patient Stories</div>
+      <h2 class="section-title">Real Smiles,<br><em>Real Stories</em></h2>
+      <p class="section-sub">Hear from our patients — their words mean more than any advertisement.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I recently visited for a tooth extraction, and it was totally painless! Dr. Varun made me feel very comfortable and the whole process was done with great care. Thank you, Varun Dental Clinic!</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar">DY</div>
+          <div><div class="testi-name">Duhitha Y</div><div class="testi-role">Verified Patient · 5 months ago</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I went with a gum problem, Dr. Varun suggested laser procedure and the entire treatment was pain-free. Doctor and staff courtesy towards the patient is excellent.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div><div class="testi-name">Srinivasa Reddy</div><div class="testi-role">Verified Patient · 5 months ago</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I went to get a cap fixed and they did it perfectly without any pain. Dr. Varun's care towards his patients felt wonderful. He treats every patient like a family member.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar">MJ</div>
+          <div><div class="testi-name">Mudusu Jansi</div><div class="testi-role">Verified Patient · 9 months ago</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:50px">
+      <a href="https://maps.google.com" target="_blank" class="btn-secondary" style="display:inline-flex;align-items:center;gap:10px;color:var(--dark);border-color:var(--lavender);padding:14px 32px;border-radius:50px;border:1.5px solid;font-size:14px;font-weight:600;text-decoration:none;transition:var(--transition)">
+        <i class="fas fa-external-link-alt"></i> Read All 64 Google Reviews
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <div class="section-tag" style="display:inline-flex"><i class="fas fa-circle" style="font-size:6px"></i> Transparent Pricing</div>
+      <h2 class="section-title">Honest, Affordable<br><em>Dental Care</em></h2>
+      <p class="section-sub" style="margin:0 auto">Quality dental care shouldn't be a luxury. We offer competitive pricing with no hidden costs — ever.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-name">Check-Up Plan</div>
+        <p class="pricing-desc">Ideal for routine dental health maintenance</p>
+        <div class="pricing-price">₹200</div>
+        <div class="pricing-note">per consultation</div>
+        <ul class="pricing-list">
+          <li><i class="fas fa-check-circle"></i> Full dental examination</li>
+          <li><i class="fas fa-check-circle"></i> Digital X-ray</li>
+          <li><i class="fas fa-check-circle"></i> Oral hygiene advice</li>
+          <li><i class="fas fa-check-circle"></i> Treatment plan</li>
+        </ul>
+        <a href="tel:+919494412413" class="btn-pricing">Book Consultation</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-featured-badge">Most Popular</div>
+        <div class="pricing-tier">Advanced</div>
+        <div class="pricing-name">Root Canal Package</div>
+        <p class="pricing-desc">Complete RCT with crown restoration</p>
+        <div class="pricing-price">₹4,500</div>
+        <div class="pricing-note">all-inclusive, single sitting</div>
+        <ul class="pricing-list">
+          <li><i class="fas fa-check-circle"></i> Single-visit RCT</li>
+          <li><i class="fas fa-check-circle"></i> Rotary instrumentation</li>
+          <li><i class="fas fa-check-circle"></i> Ceramic crown included</li>
+          <li><i class="fas fa-check-circle"></i> Painless procedure</li>
+          <li><i class="fas fa-check-circle"></i> 1-year warranty on crown</li>
+        </ul>
+        <a href="tel:+919494412413" class="btn-pricing featured">Book Now</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-name">Implant Package</div>
+        <p class="pricing-desc">Permanent tooth replacement solution</p>
+        <div class="pricing-price">₹18,000</div>
+        <div class="pricing-note">complete implant + crown</div>
+        <ul class="pricing-list">
+          <li><i class="fas fa-check-circle"></i> Titanium implant</li>
+          <li><i class="fas fa-check-circle"></i> Zirconia crown</li>
+          <li><i class="fas fa-check-circle"></i> 3D planning</li>
+          <li><i class="fas fa-check-circle"></i> 5-year warranty</li>
+        </ul>
+        <a href="tel:+919494412413" class="btn-pricing">Book Consultation</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--grey);margin-top:28px"><i class="fas fa-info-circle" style="margin-right:6px"></i>Prices are indicative. Final pricing given after consultation. EMI options available.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="reveal">
+        <div class="section-tag"><i class="fas fa-circle" style="font-size:6px"></i> Common Questions</div>
+        <h2 class="section-title">Everything You<br>Need to <em>Know</em></h2>
+        <p class="section-sub" style="margin-top:16px">Can't find your answer? Call us directly — we're happy to help.</p>
+        <a href="tel:+919494412413" class="btn-primary" style="display:inline-flex;margin-top:32px">
+          <i class="fas fa-phone-alt"></i> Call: 094944 12413
+        </a>
+      </div>
+      <div class="faq-list reveal reveal-delay-2">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">Are the treatments really painless? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">Yes! We use modern local anaesthesia and painless injection techniques. The majority of our patients are surprised by how comfortable the experience is — many say they felt nothing at all.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What is laser gum treatment? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">Laser gum treatment (LLLT) uses a precise laser beam to remove infected gum tissue without surgery. It means less bleeding, faster healing, and minimal discomfort compared to traditional methods.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How long does a root canal take? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">At Dr. Varun Dental World, most root canals are completed in a single visit of 60–90 minutes using our advanced rotary instruments.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do you accept walk-in patients? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">Yes, we welcome walk-in patients. However, booking an appointment in advance ensures you are seen promptly and reduces waiting time.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What are your clinic timings? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">We are open daily. Morning session: 9:00 AM – 2:00 PM. Evening session: 5:00 PM – 9:00 PM. Closed on select holidays — call to confirm availability.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is the clinic hygienic and sterilised? <div class="faq-icon"><i class="fas fa-plus"></i></div></div>
+          <div class="faq-a">Absolutely. We follow strict sterilisation protocols with autoclave-sterilised instruments, disposable gloves and bibs, and regular surface disinfection to ensure complete safety.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="hero-orbs">
+    <div class="orb orb-1" style="opacity:0.2"></div>
+    <div class="orb orb-2" style="opacity:0.15"></div>
+  </div>
+  <div class="cta-inner reveal">
+    <div class="hero-badge" style="justify-content:center;margin:0 auto 24px">
+      <i class="fas fa-star"></i> 5.0 Rating · Most Trusted in Srikalahasti
+    </div>
+    <h2 class="cta-title">Ready for Your<br><em>Most Confident</em> Smile?</h2>
+    <p class="cta-sub">Don't put it off any longer. Book your appointment today and experience dental care that genuinely cares.</p>
+    <div class="cta-btns">
+      <a href="tel:+919494412413" class="btn-cta-call"><i class="fas fa-phone-alt"></i> Call: 094944 12413</a>
+      <a href="https://maps.google.com/?q=Dr+Varun+Dental+World+Srikalahasti" target="_blank" class="btn-cta-dir"><i class="fas fa-map-marker-alt"></i> Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text"><i class="fas fa-tooth" style="margin-right:10px;color:var(--lavender)"></i>Dr. Varun Dental World</div>
+        <p>Your smile is our passion. Expert dental care delivered with warmth, precision, and the latest technology — right here in Srikalahasti.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919494412413" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://maps.google.com" class="social-btn"><i class="fab fa-google"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Tooth Extraction</a></li>
+          <li><a href="#services">Laser Treatment</a></li>
+          <li><a href="#services">Root Canal</a></li>
+          <li><a href="#services">Dental Crowns</a></li>
+          <li><a href="#services">Implants</a></li>
+          <li><a href="#services">Teeth Whitening</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Dr. Varun</a></li>
+          <li><a href="#testimonials">Patient Reviews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="tel:+919494412413">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <address>
+          <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>1st Floor, Beside Suzuki Showroom, Panagal Rd, opp. Axis Bank, SRIRAM NAGAR COLONY, Srikalahasti, AP 517640</span></div>
+          <div class="footer-contact-item"><i class="fas fa-phone"></i><a href="tel:+919494412413" style="color:inherit;text-decoration:none">094944 12413</a></div>
+          <div class="footer-contact-item"><i class="fas fa-clock"></i><span>9AM–2PM &amp; 5PM–9PM</span></div>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Dr. Varun Dental World. All rights reserved.</span>
+      <span>Crafted with <i class="fas fa-heart" style="color:var(--soft-purple)"></i> for better smiles</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const links = document.getElementById('navLinks');
+  ham.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
